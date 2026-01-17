@@ -1,0 +1,19 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BeFit.Mobile.Views.RegisterPage"
+             Title="Rejestracja">
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="12">
+            <Label Text="Utwórz konto" FontSize="22" />
+
+            <Label Text="E-mail" />
+            <Entry x:Name="EmailEntry" Keyboard="Email" Placeholder="np. jan@domena.pl" />
+
+            <Label Text="Has³o" />
+            <Entry x:Name="PasswordEntry" IsPassword="True" Placeholder="min. 6 znaków" />
+
+            <Button Text="Zarejestruj" Clicked="OnRegisterClicked" />
+            <Label x:Name="ErrorLabel" TextColor="Red" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

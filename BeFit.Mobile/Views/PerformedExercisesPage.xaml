@@ -1,0 +1,37 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BeFit.Mobile.Views.PerformedExercisesPage"
+             Title="Wykonane æwiczenia">
+    <VerticalStackLayout Padding="12" Spacing="10">
+        <Label Text="Moje wykonane æwiczenia" FontSize="20" />
+        <Button Text="Dodaj wpis" Clicked="OnAddClicked" />
+        <Button Text="Odœwie¿" Clicked="OnRefreshClicked" />
+
+        <CollectionView x:Name="List" SelectionMode="Single" SelectionChanged="OnSelected">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <VerticalStackLayout Padding="10">
+                        <Label Text="{Binding ExerciseTypeName}" FontSize="16"/>
+                        <Label FontSize="12">
+                            <Label.FormattedText>
+                                <FormattedString>
+                                    <Span Text="Obci¹¿enie: "/>
+                                    <Span Text="{Binding LoadKg}"/>
+                                    <Span Text=" kg, Serie: "/>
+                                    <Span Text="{Binding Sets}"/>
+                                    <Span Text=", Powt./seriê: "/>
+                                    <Span Text="{Binding RepsPerSet}"/>
+                                </FormattedString>
+                            </Label.FormattedText>
+                        </Label>
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <HorizontalStackLayout Spacing="10">
+            <Button Text="Edytuj" Clicked="OnEditClicked" />
+            <Button Text="Usuñ" Clicked="OnDeleteClicked" />
+        </HorizontalStackLayout>
+    </VerticalStackLayout>
+</ContentPage>

@@ -1,0 +1,27 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BeFit.Mobile.Views.TrainingSessionsPage"
+             Title="Sesje treningowe">
+    <VerticalStackLayout Padding="12" Spacing="10">
+        <Label Text="Moje sesje treningowe" FontSize="20" />
+        <Button Text="Dodaj sesjê" Clicked="OnAddClicked" />
+        <Button Text="Odœwie¿" Clicked="OnRefreshClicked" />
+
+        <CollectionView x:Name="List" SelectionMode="Single" SelectionChanged="OnSelected">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <VerticalStackLayout Padding="10">
+                        <Label Text="{Binding StartTime}" />
+                        <Label Text="{Binding EndTime}" FontSize="12"/>
+                        <Label Text="{Binding Note}" FontSize="12"/>
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <HorizontalStackLayout Spacing="10">
+            <Button Text="Edytuj" Clicked="OnEditClicked" />
+            <Button Text="Usuñ" Clicked="OnDeleteClicked" />
+        </HorizontalStackLayout>
+    </VerticalStackLayout>
+</ContentPage>
